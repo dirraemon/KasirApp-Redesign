@@ -166,10 +166,10 @@ export default function ProfileSetupScreen({ user, onComplete, onLogout }: Props
                 <TouchableOpacity key={k.id}
                   style={[s.katCard, kategoriUsaha===k.id&&s.katCardActive]}
                   onPress={()=>{ setKategoriUsaha(k.id); clearErr('kategoriUsaha'); }}>
-                  <View style={[s.katIcon, {backgroundColor:kategoriUsaha===k.id?'#6366f1':'#f1f5f9'}]}>
+                  <View style={[s.katIcon, {backgroundColor:kategoriUsaha===k.id?'#0F766E':'#f1f5f9'}]}>
                     <Ionicons name={k.icon as any} size={20} color={kategoriUsaha===k.id?'#fff':'#64748b'} />
                   </View>
-                  <Text style={[s.katLbl, kategoriUsaha===k.id&&{color:'#6366f1',fontWeight:'700'}]} numberOfLines={2}>{k.label}</Text>
+                  <Text style={[s.katLbl, kategoriUsaha===k.id&&{color:'#0F766E',fontWeight:'700'}]} numberOfLines={2}>{k.label}</Text>
                   {kategoriUsaha===k.id && <View style={s.katCheck}><Ionicons name="checkmark" size={10} color="#fff" /></View>}
                 </TouchableOpacity>
               ))}
@@ -195,14 +195,14 @@ export default function ProfileSetupScreen({ user, onComplete, onLogout }: Props
             {/* Summary */}
             <View style={s.summaryBadge}>
               <View style={[s.summaryIcon,{backgroundColor:'#eef2ff'}]}>
-                <Ionicons name={selectedKat?.icon as any||'storefront-outline'} size={16} color="#6366f1" />
+                <Ionicons name={selectedKat?.icon as any||'storefront-outline'} size={16} color="#0F766E" />
               </View>
               <View style={{flex:1}}>
                 <Text style={s.summaryName}>{namaToko}</Text>
                 <Text style={s.summaryCat}>{selectedKat?.label}</Text>
               </View>
               <TouchableOpacity onPress={()=>transition(1)} hitSlop={{top:8,bottom:8,left:8,right:8}}>
-                <Ionicons name="create-outline" size={18} color="#6366f1" />
+                <Ionicons name="create-outline" size={18} color="#0F766E" />
               </TouchableOpacity>
             </View>
 
@@ -262,7 +262,7 @@ export default function ProfileSetupScreen({ user, onComplete, onLogout }: Props
       <Modal visible={showSuccess} transparent animationType="none">
         <Animated.View style={[s.successOverlay, { opacity:successFade }]}>
           <Animated.View style={[s.successCard, { transform:[{scale:successScale}] }]}>
-            {[{t:-18,l:20,r:undefined,sz:14,c:'#f97316'},{t:-12,l:undefined,r:30,sz:10,c:'#6366f1'},{t:10,l:-15,r:undefined,sz:12,c:'#22c55e'},{t:10,l:undefined,r:-12,sz:8,c:'#f59e0b'}].map((d,i)=>(
+            {[{t:-18,l:20,r:undefined,sz:14,c:'#f97316'},{t:-12,l:undefined,r:30,sz:10,c:'#0F766E'},{t:10,l:-15,r:undefined,sz:12,c:'#22c55e'},{t:10,l:undefined,r:-12,sz:8,c:'#f59e0b'}].map((d,i)=>(
               <Animated.View key={i} style={{position:'absolute',top:d.t,left:d.l,right:d.r,width:d.sz,height:d.sz,borderRadius:99,backgroundColor:d.c,transform:[{scale:checkAnim}]}} />
             ))}
             <Animated.View style={[s.successIcon,{transform:[{scale:checkAnim}]}]}>
@@ -271,7 +271,7 @@ export default function ProfileSetupScreen({ user, onComplete, onLogout }: Props
             <Text style={s.successTitle}>Toko Siap! 🎉</Text>
             <Text style={s.successSub}>Selamat, <Text style={{fontWeight:'800',color:'#0f172a'}}>{user.name}</Text>!{'\n'}Akun KasirApp kamu sudah siap digunakan.</Text>
             <View style={s.successSummary}>
-              {[{icon:'storefront',lbl:'Toko',val:namaToko||'-',c:'#6366f1'},{icon:'location',lbl:'Kota',val:kota||'-',c:'#f97316'},{icon:'call',lbl:'Telepon',val:telepon||'-',c:'#22c55e'}].map((row,i)=>(
+              {[{icon:'storefront',lbl:'Toko',val:namaToko||'-',c:'#0F766E'},{icon:'location',lbl:'Kota',val:kota||'-',c:'#f97316'},{icon:'call',lbl:'Telepon',val:telepon||'-',c:'#22c55e'}].map((row,i)=>(
                 <View key={i} style={s.successRow}>
                   <View style={[s.successRowIcon,{backgroundColor:row.c+'18'}]}><Ionicons name={row.icon as any} size={14} color={row.c} /></View>
                   <Text style={s.successRowLbl}>{row.lbl}</Text>
@@ -299,7 +299,7 @@ function SField({ label, icon, placeholder, value, onChange, fieldKey, focused, 
     <View style={{marginBottom:14}}>
       <Text style={s.lbl}>{label}</Text>
       <View style={[s.inputBox, focused===fieldKey&&s.inputFocus, hasError&&s.inputErr, multiline&&{alignItems:'flex-start',paddingTop:4}]}>
-        <Ionicons name={icon as any} size={18} color={focused===fieldKey?'#6366f1':'#94a3b8'} style={[s.icoLeft, multiline&&{marginTop:10}]} />
+        <Ionicons name={icon as any} size={18} color={focused===fieldKey?'#0F766E':'#94a3b8'} style={[s.icoLeft, multiline&&{marginTop:10}]} />
         <TextInput style={[s.input, multiline&&{height:72,textAlignVertical:'top',paddingTop:10}]}
           placeholder={placeholder} placeholderTextColor="#94a3b8"
           value={value} onChangeText={onChange}
@@ -312,39 +312,66 @@ function SField({ label, icon, placeholder, value, onChange, fieldKey, focused, 
   );
 }
 
+/*
+MAIN COLOR PALETTE REDESIGN FRONTEND:
+  Teal      #134E4A #0F766E #CCFBF1 before: #312e81 #6366f1 #a5b4fc
+  Coral     #FF6B6B before: #4338ca , etc
+  White     #F8FAFC before: #fff
+  Dark      #1E293B before: 
+
+TURUNAN COLOR PALETTE TEAL & CORAL:
+| Elemen             | Warna         |
+| ------------------ | ------------- |
+| Primary (Header)   | ` #0F766E ` |
+| Secondary          | ` #FF6B6B ` |
+| Background         | ` #F8FAFC ` |
+| Text               | ` #1E293B ` |
+| Border             | ` #D1D5DB ` |
+| Success            | ` #22C55E ` |
+| Error              | ` #EF4444 ` |
+
+| Turunan Teal | Warna        |
+| ----------   | ---------    |
+| Dark Teal    | ` #134E4A` |
+| Teal Utama   | ` #0F766E` |
+| Light Teal   | ` #14B8A6` |
+| Soft Teal    | ` #5EEAD4` |
+| Extra Soft   | ` #CCFBF1` |
+*/
+
 const s = StyleSheet.create({
-  root:{ flex:1,backgroundColor:'#312e81' },
-  header:{ backgroundColor:'#312e81',overflow:'hidden',paddingTop:Platform.OS==='ios'?56:40,paddingHorizontal:24,paddingBottom:22,gap:10 },
+  root:{ flex:1,backgroundColor:'#134E4A' },
+  header:{ backgroundColor:'#134E4A',overflow:'hidden',paddingTop:Platform.OS==='ios'?56:40,paddingHorizontal:24,paddingBottom:22,gap:10 },
   circle:{ position:'absolute',borderRadius:999,backgroundColor:'#fff' },
   hiBadge:{ backgroundColor:'rgba(255,255,255,0.15)',alignSelf:'flex-start',paddingHorizontal:14,paddingVertical:6,borderRadius:20 },
   hiBadgeTxt:{ fontSize:13,color:'#fff',fontWeight:'600' },
   headerTitle:{ fontSize:26,fontWeight:'900',color:'#fff',letterSpacing:-0.5 },
-  headerSub:{ fontSize:13,color:'#a5b4fc' },
+  headerSub:{ fontSize:13,color:'#CCFBF1' },
   progressBg:{ height:5,backgroundColor:'rgba(255,255,255,0.15)',borderRadius:3,overflow:'hidden' },
-  progressFill:{ height:5,backgroundColor:'#a5b4fc',borderRadius:3 },
+  progressFill:{ height:5,backgroundColor:'#CCFBF1',borderRadius:3 },
   card:{ backgroundColor:'#fff',borderTopLeftRadius:30,borderTopRightRadius:30,padding:26,paddingTop:30,minHeight:height*0.7 },
   cardTitle:{ fontSize:22,fontWeight:'800',color:'#0f172a',marginBottom:4 },
   cardSub:{ fontSize:14,color:'#64748b',marginBottom:18 },
   errTxt:{ fontSize:12,color:'#ef4444',marginBottom:4,marginLeft:2 },
   lbl:{ fontSize:12.5,fontWeight:'700',color:'#475569',marginBottom:7 },
   inputBox:{ flexDirection:'row',alignItems:'center',backgroundColor:'#f8fafc',borderRadius:14,borderWidth:1.5,borderColor:'#e2e8f0',paddingHorizontal:13 },
-  inputFocus:{ borderColor:'#6366f1',backgroundColor:'#fff' },
+  inputFocus:{ borderColor:'#0F766E',backgroundColor:'#fff' },
   inputErr:{ borderColor:'#fca5a5' },
   icoLeft:{ marginRight:10 },
   input:{ flex:1,fontSize:15,color:'#0f172a',paddingVertical:Platform.OS==='ios'?14:12 },
   katGrid:{ flexDirection:'row',flexWrap:'wrap',gap:10,marginBottom:18 },
   katCard:{ width:(width-52-20)/3,alignItems:'center',backgroundColor:'#f8fafc',borderRadius:14,padding:12,borderWidth:1.5,borderColor:'#e2e8f0',position:'relative' },
-  katCardActive:{ borderColor:'#6366f1',backgroundColor:'#eef2ff' },
+  katCardActive:{ borderColor:'#0F766E',backgroundColor:'#eef2ff' },
   katIcon:{ width:44,height:44,borderRadius:12,alignItems:'center',justifyContent:'center',marginBottom:8 },
   katLbl:{ fontSize:11,color:'#64748b',textAlign:'center',lineHeight:14 },
-  katCheck:{ position:'absolute',top:6,right:6,width:16,height:16,borderRadius:8,backgroundColor:'#6366f1',alignItems:'center',justifyContent:'center' },
+  katCheck:{ position:'absolute',top:6,right:6,width:16,height:16,borderRadius:8,backgroundColor:'#0F766E',alignItems:'center',justifyContent:'center' },
   summaryBadge:{ flexDirection:'row',alignItems:'center',backgroundColor:'#f8fafc',borderRadius:14,padding:12,marginBottom:18,borderWidth:1,borderColor:'#e2e8f0',gap:10 },
   summaryIcon:{ width:38,height:38,borderRadius:10,alignItems:'center',justifyContent:'center' },
   summaryName:{ fontSize:14,fontWeight:'700',color:'#0f172a' },
   summaryCat:{ fontSize:12,color:'#64748b',marginTop:2 },
   infoBox:{ flexDirection:'row',alignItems:'flex-start',gap:8,backgroundColor:'#ecfeff',borderRadius:12,padding:12,marginBottom:18 },
   infoTxt:{ fontSize:12,color:'#0e7490',flex:1,lineHeight:17 },
-  btnPrimary:{ flexDirection:'row',backgroundColor:'#6366f1',borderRadius:16,paddingVertical:16,alignItems:'center',justifyContent:'center',shadowColor:'#6366f1',shadowOffset:{width:0,height:6},shadowOpacity:0.35,shadowRadius:12,elevation:7,marginBottom:12 },
+  btnPrimary:{ flexDirection:'row',backgroundColor:'#0F766E',borderRadius:16,paddingVertical:16,alignItems:'center',justifyContent:'center',shadowColor:'#0F766E',shadowOffset:{width:0,height:6},shadowOpacity:0.35,shadowRadius:12,elevation:7,marginBottom:12 },
   btnTxt:{ fontSize:16,fontWeight:'800',color:'#fff' },
   backLink:{ flexDirection:'row',alignItems:'center',justifyContent:'center',gap:6,paddingVertical:6,marginBottom:8 },
   backLinkTxt:{ fontSize:13,color:'#64748b' },
@@ -362,6 +389,6 @@ const s = StyleSheet.create({
   successRowIcon:{ width:30,height:30,borderRadius:8,alignItems:'center',justifyContent:'center' },
   successRowLbl:{ fontSize:13,color:'#64748b',width:56 },
   successRowVal:{ flex:1,fontSize:13,fontWeight:'700',color:'#0f172a' },
-  successBtn:{ flexDirection:'row',backgroundColor:'#6366f1',borderRadius:16,paddingVertical:15,alignItems:'center',justifyContent:'center',width:'100%',shadowColor:'#6366f1',shadowOffset:{width:0,height:6},shadowOpacity:0.35,shadowRadius:12,elevation:7 },
+  successBtn:{ flexDirection:'row',backgroundColor:'#0F766E',borderRadius:16,paddingVertical:15,alignItems:'center',justifyContent:'center',width:'100%',shadowColor:'#0F766E',shadowOffset:{width:0,height:6},shadowOpacity:0.35,shadowRadius:12,elevation:7 },
   successBtnTxt:{ fontSize:16,fontWeight:'800',color:'#fff' },
 });

@@ -144,7 +144,7 @@ export default function ForgotPasswordScreen({ onBack }: Props) {
               {!!error && <View style={s.errorBox}><Ionicons name="alert-circle" size={16} color="#ef4444" /><Text style={s.errorTxt}>{error}</Text></View>}
               <Text style={s.lbl}>Alamat Email Terdaftar</Text>
               <View style={[s.inputBox, focused==='email'&&s.inputFocus, !!error&&s.inputErr]}>
-                <Ionicons name="mail-outline" size={18} color={focused==='email'?'#6366f1':'#94a3b8'} style={s.icoLeft} />
+                <Ionicons name="mail-outline" size={18} color={focused==='email'?'#0F766E':'#94a3b8'} style={s.icoLeft} />
                 <TextInput
                   style={s.input}
                   placeholder="nama@domain.com"
@@ -160,7 +160,7 @@ export default function ForgotPasswordScreen({ onBack }: Props) {
                 />
               </View>
               <View style={s.infoBox}>
-                <Ionicons name="information-circle-outline" size={15} color="#6366f1" />
+                <Ionicons name="information-circle-outline" size={15} color="#0F766E" />
                 <Text style={s.infoTxt}>Karena aplikasi offline, password baru akan langsung disimpan di perangkat kamu.</Text>
               </View>
               <TouchableOpacity style={[s.btnPrimary, loading&&{opacity:0.8}]} onPress={handleCheckEmail} disabled={loading}>
@@ -179,7 +179,7 @@ export default function ForgotPasswordScreen({ onBack }: Props) {
 
               <Text style={s.lbl}>Password Baru</Text>
               <View style={[s.inputBox, focused==='new'&&s.inputFocus, !!error&&s.inputErr]}>
-                <Ionicons name="lock-closed-outline" size={18} color={focused==='new'?'#6366f1':'#94a3b8'} style={s.icoLeft} />
+                <Ionicons name="lock-closed-outline" size={18} color={focused==='new'?'#0F766E':'#94a3b8'} style={s.icoLeft} />
                 <TextInput
                   style={s.input}
                   placeholder="Minimal 6 karakter"
@@ -199,7 +199,7 @@ export default function ForgotPasswordScreen({ onBack }: Props) {
 
               <Text style={s.lbl}>Konfirmasi Password Baru</Text>
               <View style={[s.inputBox, focused==='conf'&&s.inputFocus, !!error&&s.inputErr]}>
-                <Ionicons name="shield-checkmark-outline" size={18} color={focused==='conf'?'#6366f1':'#94a3b8'} style={s.icoLeft} />
+                <Ionicons name="shield-checkmark-outline" size={18} color={focused==='conf'?'#0F766E':'#94a3b8'} style={s.icoLeft} />
                 <TextInput
                   style={s.input}
                   placeholder="Ulangi password baru"
@@ -264,29 +264,56 @@ export default function ForgotPasswordScreen({ onBack }: Props) {
   );
 }
 
+/*
+MAIN COLOR PALETTE REDESIGN FRONTEND:
+  Teal      #134E4A #0F766E #CCFBF1 before: #312e81 #6366f1 #a5b4fc
+  Coral     #FF6B6B before: #4338ca , etc
+  White     #F8FAFC before: #fff
+  Dark      #1E293B before: 
+
+TURUNAN COLOR PALETTE TEAL & CORAL:
+| Elemen             | Warna         |
+| ------------------ | ------------- |
+| Primary (Header)   | ` #0F766E ` |
+| Secondary          | ` #FF6B6B ` |
+| Background         | ` #F8FAFC ` |
+| Text               | ` #1E293B ` |
+| Border             | ` #D1D5DB ` |
+| Success            | ` #22C55E ` |
+| Error              | ` #EF4444 ` |
+
+| Turunan Teal | Warna        |
+| ----------   | ---------    |
+| Dark Teal    | ` #134E4A` |
+| Teal Utama   | ` #0F766E` |
+| Light Teal   | ` #14B8A6` |
+| Soft Teal    | ` #5EEAD4` |
+| Extra Soft   | ` #CCFBF1` |
+*/
+
 const s = StyleSheet.create({
-  root:{ flex:1, backgroundColor:'#312e81' },
-  header:{ backgroundColor:'#312e81', overflow:'hidden', paddingTop:Platform.OS==='ios'?54:36, paddingHorizontal:24, paddingBottom:22 },
+  root:{ flex:1, backgroundColor:'#134E4A' },
+  header:{ backgroundColor:'#134E4A', overflow:'hidden', paddingTop:Platform.OS==='ios'?54:36, paddingHorizontal:24, paddingBottom:22 },
   circle:{ position:'absolute', borderRadius:999, backgroundColor:'#fff' },
   backBtn:{ width:38,height:38,borderRadius:12,backgroundColor:'rgba(255,255,255,0.15)',alignItems:'center',justifyContent:'center',marginBottom:16 },
   headerContent:{ marginBottom:14 },
   headerIcon:{ width:52,height:52,borderRadius:16,backgroundColor:'rgba(255,255,255,0.15)',alignItems:'center',justifyContent:'center',marginBottom:12 },
   headerTitle:{ fontSize:24,fontWeight:'900',color:'#fff' },
-  headerSub:{ fontSize:13,color:'#a5b4fc',marginTop:4,lineHeight:18 },
+  headerSub:{ fontSize:13,color:'#CCFBF1',marginTop:4,lineHeight:18 },
   progressBar:{ height:5,backgroundColor:'rgba(255,255,255,0.15)',borderRadius:3,overflow:'hidden' },
-  progressFill:{ height:5,backgroundColor:'#a5b4fc',borderRadius:3 },
+  progressFill:{ height:5,backgroundColor:'#CCFBF1',borderRadius:3 },
   card:{ backgroundColor:'#fff',borderTopLeftRadius:30,borderTopRightRadius:30,padding:28,paddingTop:30,minHeight:height*0.66 },
   errorBox:{ flexDirection:'row',alignItems:'center',gap:8,backgroundColor:'#fef2f2',borderRadius:12,padding:12,marginBottom:16,borderLeftWidth:3,borderLeftColor:'#ef4444' },
   errorTxt:{ fontSize:13,color:'#dc2626',flex:1,fontWeight:'500' },
   lbl:{ fontSize:13,fontWeight:'700',color:'#475569',marginBottom:8 },
   inputBox:{ flexDirection:'row',alignItems:'center',backgroundColor:'#f8fafc',borderRadius:14,borderWidth:1.5,borderColor:'#e2e8f0',paddingHorizontal:14,marginBottom:18 },
-  inputFocus:{ borderColor:'#6366f1',backgroundColor:'#fff' },
+  inputFocus:{ borderColor:'#0F766E',backgroundColor:'#fff' },
   inputErr:{ borderColor:'#fca5a5' },
   icoLeft:{ marginRight:10 },
   input:{ flex:1,fontSize:15,color:'#0f172a',paddingVertical:Platform.OS==='ios'?14:12 },
   infoBox:{ flexDirection:'row',alignItems:'flex-start',gap:8,backgroundColor:'#eef2ff',borderRadius:12,padding:12,marginBottom:20 },
-  infoTxt:{ fontSize:12.5,color:'#4338ca',flex:1,lineHeight:17 },
-  btnPrimary:{ flexDirection:'row',backgroundColor:'#6366f1',borderRadius:16,paddingVertical:16,alignItems:'center',justifyContent:'center',shadowColor:'#6366f1',shadowOffset:{width:0,height:6},shadowOpacity:0.35,shadowRadius:12,elevation:7,marginBottom:12 },
+  infoTxt:{ fontSize:12.5,color:'#FF6B6B',flex:1,lineHeight:17 },
+  btnPrimary:{ flexDirection:'row',backgroundColor:'#0F766E',borderRadius:16,paddingVertical:16,alignItems:'center',justifyContent:'center',shadowColor:'#0F766E',shadowOffset:{width:0,height:6},shadowOpacity:0.35,shadowRadius:12,elevation:7,marginBottom:12 },
   btnTxt:{ fontSize:16,fontWeight:'800',color:'#fff' },
   backLink:{ flexDirection:'row',alignItems:'center',justifyContent:'center',gap:6,paddingVertical:8 },
   backLinkTxt:{ fontSize:13,color:'#64748b' },

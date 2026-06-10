@@ -179,7 +179,7 @@ export default function RegisterScreen({ onRegister, onBackToLogin }: Props) {
                 keyboard="phone-pad" />
 
               <View style={s.infoBox}>
-                <Ionicons name="shield-checkmark-outline" size={15} color="#6366f1" />
+                <Ionicons name="shield-checkmark-outline" size={15} color="#0F766E" />
                 <Text style={s.infoTxt}>Data tersimpan aman di perangkat Anda. Tidak dikirim ke server manapun.</Text>
               </View>
 
@@ -209,14 +209,14 @@ export default function RegisterScreen({ onRegister, onBackToLogin }: Props) {
                   <Text style={s.summaryEmail}>{email}</Text>
                 </View>
                 <TouchableOpacity onPress={()=>{ Animated.parallel([Animated.timing(fadeAnim,{toValue:0,duration:150,useNativeDriver:true}),Animated.timing(slideAnim,{toValue:20,duration:150,useNativeDriver:true})]).start(()=>{ setStep(1); slideAnim.setValue(-20); Animated.parallel([Animated.timing(fadeAnim,{toValue:1,duration:280,useNativeDriver:true}),Animated.spring(slideAnim,{toValue:0,tension:55,friction:9,useNativeDriver:true})]).start(); }); }} hitSlop={{top:8,bottom:8,left:8,right:8}}>
-                  <Ionicons name="create-outline" size={18} color="#6366f1" />
+                  <Ionicons name="create-outline" size={18} color="#0F766E" />
                 </TouchableOpacity>
               </View>
 
               {errors.pass && <Text style={s.errTxt}>{errors.pass}</Text>}
               <Text style={s.lbl}>Password *</Text>
               <View style={[s.inputBox, focused==='pass'&&s.inputFocus, !!errors.pass&&s.inputErr]}>
-                <Ionicons name="lock-closed-outline" size={18} color={focused==='pass'?'#6366f1':'#94a3b8'} style={s.icoLeft} />
+                <Ionicons name="lock-closed-outline" size={18} color={focused==='pass'?'#0F766E':'#94a3b8'} style={s.icoLeft} />
                 <TextInput style={s.input} placeholder="Min. 6 karakter" placeholderTextColor="#94a3b8"
                   value={pass} onChangeText={t=>{ setPass(t); clearErr('pass'); }}
                   secureTextEntry={!showP} autoCapitalize="none" returnKeyType="next"
@@ -249,7 +249,7 @@ export default function RegisterScreen({ onRegister, onBackToLogin }: Props) {
               {errors.conf && <Text style={s.errTxt}>{errors.conf}</Text>}
               <Text style={s.lbl}>Konfirmasi Password *</Text>
               <View style={[s.inputBox, focused==='conf'&&s.inputFocus, !!errors.conf&&s.inputErr]}>
-                <Ionicons name="shield-checkmark-outline" size={18} color={focused==='conf'?'#6366f1':'#94a3b8'} style={s.icoLeft} />
+                <Ionicons name="shield-checkmark-outline" size={18} color={focused==='conf'?'#0F766E':'#94a3b8'} style={s.icoLeft} />
                 <TextInput style={s.input} placeholder="Ulangi password" placeholderTextColor="#94a3b8"
                   value={conf} onChangeText={t=>{ setConf(t); clearErr('conf'); }}
                   secureTextEntry={!showC} autoCapitalize="none" returnKeyType="done"
@@ -266,7 +266,7 @@ export default function RegisterScreen({ onRegister, onBackToLogin }: Props) {
                 <View style={[s.checkbox, agree&&s.checkboxActive]}>
                   {agree && <Ionicons name="checkmark" size={12} color="#fff" />}
                 </View>
-                <Text style={s.agreeTxt}>Saya menyetujui <Text style={{color:'#6366f1',fontWeight:'700'}}>Syarat & Ketentuan</Text> dan <Text style={{color:'#6366f1',fontWeight:'700'}}>Kebijakan Privasi</Text> KasirApp</Text>
+                <Text style={s.agreeTxt}>Saya menyetujui <Text style={{color:'#0F766E',fontWeight:'700'}}>Syarat & Ketentuan</Text> dan <Text style={{color:'#0F766E',fontWeight:'700'}}>Kebijakan Privasi</Text> KasirApp</Text>
               </TouchableOpacity>
               {errors.agree && <Text style={[s.errTxt,{marginTop:-10,marginBottom:12}]}>{errors.agree}</Text>}
 
@@ -311,7 +311,7 @@ function Field({ label, icon, placeholder, value, onChange, fieldKey, focused, o
     <View style={{marginBottom:16}}>
       <Text style={s.lbl}>{label}</Text>
       <View style={[s.inputBox, focused===fieldKey&&s.inputFocus, hasError&&s.inputErr]}>
-        <Ionicons name={icon as any} size={18} color={focused===fieldKey?'#6366f1':'#94a3b8'} style={s.icoLeft} />
+        <Ionicons name={icon as any} size={18} color={focused===fieldKey?'#0F766E':'#94a3b8'} style={s.icoLeft} />
         <TextInput style={s.input} placeholder={placeholder} placeholderTextColor="#94a3b8"
           value={value} onChangeText={onChange}
           keyboardType={keyboard||'default'} autoCapitalize={autoCapitalize||'none'} autoCorrect={false}
@@ -323,39 +323,66 @@ function Field({ label, icon, placeholder, value, onChange, fieldKey, focused, o
   );
 }
 
+/*
+MAIN COLOR PALETTE REDESIGN FRONTEND:
+  Teal      #134E4A #0F766E #CCFBF1 before: #312e81 #6366f1 #a5b4fc
+  Coral     #FF6B6B before: #4338ca , etc
+  White     #F8FAFC before: #fff
+  Dark      #1E293B before: 
+
+TURUNAN COLOR PALETTE TEAL & CORAL:
+| Elemen             | Warna         |
+| ------------------ | ------------- |
+| Primary (Header)   | ` #0F766E ` |
+| Secondary          | ` #FF6B6B ` |
+| Background         | ` #F8FAFC ` |
+| Text               | ` #1E293B ` |
+| Border             | ` #D1D5DB ` |
+| Success            | ` #22C55E ` |
+| Error              | ` #EF4444 ` |
+
+| Turunan Teal | Warna        |
+| ----------   | ---------    |
+| Dark Teal    | ` #134E4A` |
+| Teal Utama   | ` #0F766E` |
+| Light Teal   | ` #14B8A6` |
+| Soft Teal    | ` #5EEAD4` |
+| Extra Soft   | ` #CCFBF1` |
+*/
+
 const s = StyleSheet.create({
-  root:{ flex:1,backgroundColor:'#312e81' },
-  header:{ backgroundColor:'#312e81',overflow:'hidden',paddingTop:Platform.OS==='ios'?54:36,paddingHorizontal:24,paddingBottom:18 },
+  root:{ flex:1,backgroundColor:'#134E4A' },
+  header:{ backgroundColor:'#134E4A',overflow:'hidden',paddingTop:Platform.OS==='ios'?54:36,paddingHorizontal:24,paddingBottom:18 },
   circle:{ position:'absolute',borderRadius:999,backgroundColor:'#fff' },
   headerTop:{ flexDirection:'row',alignItems:'center',gap:14,marginBottom:14 },
   backBtn:{ width:38,height:38,borderRadius:12,backgroundColor:'rgba(255,255,255,0.15)',alignItems:'center',justifyContent:'center' },
   headerTitle:{ fontSize:22,fontWeight:'900',color:'#fff' },
-  headerTagline:{ fontSize:12,color:'#a5b4fc',marginTop:1 },
+  headerTagline:{ fontSize:12,color:'#CCFBF1',marginTop:1 },
   stepRow:{ flexDirection:'row',alignItems:'center',paddingBottom:4 },
   stepItem:{ alignItems:'center',gap:4 },
   stepCircle:{ width:28,height:28,borderRadius:14,alignItems:'center',justifyContent:'center' },
-  stepActive:{ backgroundColor:'#6366f1' },
+  stepActive:{ backgroundColor:'#0F766E' },
   stepInactive:{ backgroundColor:'rgba(255,255,255,0.15)' },
   stepNum:{ fontSize:13,fontWeight:'800',color:'#fff' },
-  stepLbl:{ fontSize:11,color:'#a5b4fc',fontWeight:'500' },
+  stepLbl:{ fontSize:11,color:'#CCFBF1',fontWeight:'500' },
   stepLine:{ flex:1,height:2,backgroundColor:'rgba(255,255,255,0.2)',marginBottom:14,marginHorizontal:8 },
-  stepLineActive:{ backgroundColor:'#6366f1' },
+  stepLineActive:{ backgroundColor:'#0F766E' },
   card:{ backgroundColor:'#fff',borderTopLeftRadius:30,borderTopRightRadius:30,padding:28,paddingTop:30,minHeight:height*0.74 },
   cardTitle:{ fontSize:24,fontWeight:'800',color:'#0f172a',marginBottom:4 },
   cardSub:{ fontSize:14,color:'#64748b',marginBottom:22 },
   errTxt:{ fontSize:12,color:'#ef4444',marginBottom:6,marginLeft:4 },
   lbl:{ fontSize:13,fontWeight:'700',color:'#475569',marginBottom:8,letterSpacing:0.2 },
   inputBox:{ flexDirection:'row',alignItems:'center',backgroundColor:'#f8fafc',borderRadius:14,borderWidth:1.5,borderColor:'#e2e8f0',paddingHorizontal:14 },
-  inputFocus:{ borderColor:'#6366f1',backgroundColor:'#fff' },
+  inputFocus:{ borderColor:'#0F766E',backgroundColor:'#fff' },
   inputErr:{ borderColor:'#fca5a5' },
   icoLeft:{ marginRight:10 },
   input:{ flex:1,fontSize:15,color:'#0f172a',paddingVertical:Platform.OS==='ios'?14:12 },
   infoBox:{ flexDirection:'row',alignItems:'flex-start',gap:8,backgroundColor:'#eef2ff',borderRadius:12,padding:12,marginBottom:20 },
-  infoTxt:{ fontSize:12.5,color:'#4338ca',flex:1,lineHeight:18 },
-  btnPrimary:{ flexDirection:'row',backgroundColor:'#6366f1',borderRadius:16,paddingVertical:16,alignItems:'center',justifyContent:'center',shadowColor:'#6366f1',shadowOffset:{width:0,height:6},shadowOpacity:0.35,shadowRadius:12,elevation:7,marginBottom:12 },
+  infoTxt:{ fontSize:12.5,color:'#FF6B6B',flex:1,lineHeight:18 },
+  btnPrimary:{ flexDirection:'row',backgroundColor:'#0F766E',borderRadius:16,paddingVertical:16,alignItems:'center',justifyContent:'center',shadowColor:'#0F766E',shadowOffset:{width:0,height:6},shadowOpacity:0.35,shadowRadius:12,elevation:7,marginBottom:12 },
   btnTxt:{ fontSize:17,fontWeight:'800',color:'#fff' },
   summary:{ flexDirection:'row',alignItems:'center',backgroundColor:'#f8fafc',borderRadius:14,padding:14,marginBottom:20,borderWidth:1,borderColor:'#e2e8f0',gap:12 },
-  summaryAvatar:{ width:44,height:44,borderRadius:22,backgroundColor:'#6366f1',alignItems:'center',justifyContent:'center' },
+  summaryAvatar:{ width:44,height:44,borderRadius:22,backgroundColor:'#0F766E',alignItems:'center',justifyContent:'center' },
   summaryAvatarTxt:{ fontSize:18,fontWeight:'800',color:'#fff' },
   summaryName:{ fontSize:14,fontWeight:'700',color:'#0f172a' },
   summaryEmail:{ fontSize:12,color:'#64748b',marginTop:1 },
@@ -369,11 +396,11 @@ const s = StyleSheet.create({
   agreeRow:{ flexDirection:'row',alignItems:'flex-start',gap:10,marginBottom:16,padding:10,borderRadius:12 },
   agreeTxt:{ fontSize:13,color:'#475569',flex:1,lineHeight:19 },
   checkbox:{ width:20,height:20,borderRadius:6,borderWidth:2,borderColor:'#cbd5e1',alignItems:'center',justifyContent:'center',marginTop:1 },
-  checkboxActive:{ backgroundColor:'#6366f1',borderColor:'#6366f1' },
+  checkboxActive:{ backgroundColor:'#0F766E',borderColor:'#0F766E' },
   backLink:{ flexDirection:'row',alignItems:'center',justifyContent:'center',gap:6,paddingVertical:8,marginBottom:8 },
   backLinkTxt:{ fontSize:13,color:'#64748b' },
   loginRow:{ flexDirection:'row',justifyContent:'center',marginTop:10,marginBottom:8 },
   loginTxt:{ fontSize:14,color:'#64748b' },
-  loginLink:{ fontSize:14,fontWeight:'800',color:'#6366f1' },
+  loginLink:{ fontSize:14,fontWeight:'800',color:'#0F766E' },
   footerNote:{ fontSize:11.5,color:'#94a3b8',textAlign:'center',padding:14,backgroundColor:'#fff',lineHeight:18 },
 });

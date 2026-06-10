@@ -98,7 +98,7 @@ export default function LoginScreen({ onLogin, switchToRegister, switchToForgot 
           {/* Email */}
           <Text style={s.lbl}>Email</Text>
           <View style={[s.inputBox, focused==='email' && s.inputFocus, !!error && s.inputErr]}>
-            <Ionicons name="mail-outline" size={18} color={focused==='email'?'#6366f1':'#94a3b8'} style={s.icoLeft} />
+            <Ionicons name="mail-outline" size={18} color={focused==='email'?'#0F766E':'#94a3b8'} style={s.icoLeft} />
             <TextInput
               style={s.input}
               placeholder="nama@domain.com"
@@ -129,7 +129,7 @@ export default function LoginScreen({ onLogin, switchToRegister, switchToForgot 
             )}
           </View>
           <View style={[s.inputBox, focused==='pass' && s.inputFocus, !!error && s.inputErr]}>
-            <Ionicons name="lock-closed-outline" size={18} color={focused==='pass'?'#6366f1':'#94a3b8'} style={s.icoLeft} />
+            <Ionicons name="lock-closed-outline" size={18} color={focused==='pass'?'#0F766E':'#94a3b8'} style={s.icoLeft} />
             <TextInput
               style={s.input}
               placeholder="Masukkan password"
@@ -172,15 +172,15 @@ export default function LoginScreen({ onLogin, switchToRegister, switchToForgot 
           </View>
 
           <TouchableOpacity style={s.btnOutline} onPress={switchToRegister}>
-            <Ionicons name="person-add-outline" size={18} color="#6366f1" style={{ marginRight: 8 }} />
+            <Ionicons name="person-add-outline" size={18} color="#0F766E" style={{ marginRight: 8 }} />
             <Text style={s.btnOutlineTxt}>Daftar Sekarang</Text>
           </TouchableOpacity>
 
           <Text style={s.footerNote}>
             Dengan masuk, Anda menyetujui{' '}
-            <Text style={{ color:'#6366f1' }}>Syarat & Ketentuan</Text>
+            <Text style={{ color:'#0F766E' }}>Syarat & Ketentuan</Text>
             {' '}dan{' '}
-            <Text style={{ color:'#6366f1' }}>Kebijakan Privasi</Text>
+            <Text style={{ color:'#0F766E' }}>Kebijakan Privasi</Text>
           </Text>
         </Animated.View>
       </ScrollView>
@@ -206,14 +206,41 @@ function LoadingDots() {
   );
 }
 
+/*
+MAIN COLOR PALETTE REDESIGN FRONTEND:
+  Teal      #134E4A #0F766E #CCFBF1 before: #312e81 #6366f1 #a5b4fc
+  Coral     #FF6B6B before: #4338ca , etc
+  White     #F8FAFC before: #fff
+  Dark      #1E293B before: 
+
+TURUNAN COLOR PALETTE TEAL & CORAL:
+| Elemen             | Warna         |
+| ------------------ | ------------- |
+| Primary (Header)   | ` #0F766E ` |
+| Secondary          | ` #FF6B6B ` |
+| Background         | ` #F8FAFC ` |
+| Text               | ` #1E293B ` |
+| Border             | ` #D1D5DB ` |
+| Success            | ` #22C55E ` |
+| Error              | ` #EF4444 ` |
+
+| Turunan Teal | Warna        |
+| ----------   | ---------    |
+| Dark Teal    | ` #134E4A` |
+| Teal Utama   | ` #0F766E` |
+| Light Teal   | ` #14B8A6` |
+| Soft Teal    | ` #5EEAD4` |
+| Extra Soft   | ` #CCFBF1` |
+*/
+
 const s = StyleSheet.create({
-  root: { flex:1, backgroundColor:'#312e81' },
-  header: { height:height*0.3, backgroundColor:'#312e81', overflow:'hidden', justifyContent:'flex-end', paddingBottom:28, paddingHorizontal:28 },
-  circle: { position:'absolute', borderRadius:999, backgroundColor:'#fff' },
+  root: { flex:1, backgroundColor:'#134E4A' },
+  header: { height:height*0.3, backgroundColor:'#134E4A', overflow:'hidden', justifyContent:'flex-end', paddingBottom:28, paddingHorizontal:28 },
+  circle: { position:'absolute', borderRadius:999, backgroundColor:'#F8FAFC' },
   brand: { alignItems:'flex-start' },
   brandIcon: { width:54,height:54,borderRadius:16,backgroundColor:'rgba(255,255,255,0.15)',alignItems:'center',justifyContent:'center',marginBottom:12 },
   brandName: { fontSize:32,fontWeight:'900',color:'#fff',letterSpacing:-1 },
-  brandTagline: { fontSize:14,color:'#a5b4fc',marginTop:4 },
+  brandTagline: { fontSize:14,color:'#CCFBF1',marginTop:4 },
   card: { backgroundColor:'#fff',borderTopLeftRadius:30,borderTopRightRadius:30,padding:28,paddingTop:30,minHeight:height*0.74 },
   cardTitle: { fontSize:26,fontWeight:'800',color:'#0f172a',marginBottom:4 },
   cardSub: { fontSize:15,color:'#64748b',marginBottom:24 },
@@ -221,18 +248,18 @@ const s = StyleSheet.create({
   errorTxt: { fontSize:13,color:'#dc2626',flex:1,fontWeight:'500' },
   lbl: { fontSize:13,fontWeight:'700',color:'#475569',marginBottom:8,letterSpacing:0.2 },
   lblRow: { flexDirection:'row',justifyContent:'space-between',alignItems:'center',marginBottom:8 },
-  forgotTxt: { fontSize:13,color:'#6366f1',fontWeight:'600' },
+  forgotTxt: { fontSize:13,color:'#FF6B6B',fontWeight:'600' },
   inputBox: { flexDirection:'row',alignItems:'center',backgroundColor:'#f8fafc',borderRadius:14,borderWidth:1.5,borderColor:'#e2e8f0',paddingHorizontal:14,marginBottom:18 },
-  inputFocus: { borderColor:'#6366f1',backgroundColor:'#fff' },
+  inputFocus: { borderColor:'#0F766E',backgroundColor:'#fff' },
   inputErr: { borderColor:'#fca5a5' },
   icoLeft: { marginRight:10 },
   input: { flex:1,fontSize:15,color:'#0f172a',paddingVertical:Platform.OS==='ios'?14:12 },
-  btnPrimary: { flexDirection:'row',backgroundColor:'#6366f1',borderRadius:16,paddingVertical:16,alignItems:'center',justifyContent:'center',shadowColor:'#6366f1',shadowOffset:{width:0,height:6},shadowOpacity:0.35,shadowRadius:12,elevation:7,marginBottom:20 },
+  btnPrimary: { flexDirection:'row',backgroundColor:'#0F766E',borderRadius:16,paddingVertical:16,alignItems:'center',justifyContent:'center',shadowColor:'#0F766E',shadowOffset:{width:0,height:6},shadowOpacity:0.35,shadowRadius:12,elevation:7,marginBottom:20 },
   btnTxt: { fontSize:17,fontWeight:'800',color:'#fff',letterSpacing:0.3 },
   divider: { flexDirection:'row',alignItems:'center',marginBottom:16 },
   dividerLine: { flex:1,height:1,backgroundColor:'#e2e8f0' },
   dividerTxt: { fontSize:13,color:'#94a3b8',paddingHorizontal:12 },
-  btnOutline: { flexDirection:'row',alignItems:'center',justifyContent:'center',borderWidth:1.5,borderColor:'#6366f1',borderRadius:16,paddingVertical:14,marginBottom:24 },
-  btnOutlineTxt: { fontSize:15,fontWeight:'700',color:'#6366f1' },
+  btnOutline: { flexDirection:'row',alignItems:'center',justifyContent:'center',borderWidth:1.5,borderColor:'#0F766E',borderRadius:16,paddingVertical:14,marginBottom:24 },
+  btnOutlineTxt: { fontSize:15,fontWeight:'700',color:'#0F766E' },
   footerNote: { fontSize:11.5,color:'#94a3b8',textAlign:'center',lineHeight:18 },
 });
